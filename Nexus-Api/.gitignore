@@ -1,0 +1,20 @@
+﻿# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build outputs
+**/target/
+**/dist/
+**/node_modules/
+
+# Local caches/env
+.m2/
+.m2-repository/
+.venv/
+.tmp/
+*.log
+
+# Frontend
+frontend/tsconfig.tsbuildinfo

@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: nexusapi
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:h2:mem:nexusapi;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  h2:
+    console:
+      enabled: false
+  flyway:
+    enabled: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: nexus-analytics
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+nexus:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:nexusapi-development-signing-secret-change-in-production-2026}
+      issuer: NEXUSAPI
+      access-minutes: 15
+      refresh-days: 7
+    signing-secret: ${HMAC_MASTER_SECRET:nexusapi-hmac-master-secret-change-in-production-2026}
+    signature-max-skew-seconds: 300
+  infrastructure:
+    redis: false
+    kafka: false
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  gateway:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 10000
+    max-body-bytes: 1048576
+  testing:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 10000
+  bootstrap:
+    enabled: true
+    organization-name: Nexus Platform
+    admin-email: admin@nexusapi.local
+    admin-password: ChangeMe123!
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    redis:
+      enabled: false
+    kafka:
+      enabled: false
+
+logging:
+  level:
+    com.nexusapi: INFO
+    org.springframework.security: WARN

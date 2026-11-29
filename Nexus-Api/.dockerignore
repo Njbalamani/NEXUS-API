@@ -1,0 +1,9 @@
+node_modules
+frontend/node_modules
+frontend/dist
+**/target
+.m2-repository
+.m2
+.venv
+.tmp
+*.log
